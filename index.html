@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hunan Chili — One Chili, A Thousand Flavors</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="interactions.js" defer></script>
+</head>
+
+<body>
+<div class="opening" role="status" hidden>
+    <div class="opening-bean spice-bean--hot" aria-hidden="true">
+        <div class="spice-bean__face">
+            <span class="spice-bean__eyes"></span>
+            <span class="spice-bean__cheeks"></span>
+            <span class="spice-bean__mouth"></span>
+        </div>
+        <span class="spice-bean__fire"></span>
+    </div>
+    <strong>HUNAN<br>CHILI</strong>
+    <span class="opening-track" aria-hidden="true"></span>
+    <span class="opening-label">Loading</span>
+</div>
+<script>
+    (() => {
+        const opening = document.querySelector(".opening");
+        const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const reveal = () => {
+            if (opening.hidden || opening.classList.contains("opening--leaving")) return;
+            if (reducedMotion) {
+                opening.hidden = true;
+                return;
+            }
+            opening.classList.add("opening--leaving");
+            window.setTimeout(() => { opening.hidden = true; }, 300);
+        };
+        opening.hidden = false;
+        const minimum = new Promise((resolve) => window.setTimeout(resolve, reducedMotion ? 0 : 620));
+        const deadline = window.setTimeout(reveal, 1900);
+        document.addEventListener("DOMContentLoaded", async () => {
+            const hero = document.querySelector("#home figure img");
+            await Promise.all([minimum, hero.decode().catch(() => {})]);
+            window.clearTimeout(deadline);
+            reveal();
+        }, { once: true });
+    })();
+</script>
+
+<header id="home">
+    <nav>
+        <a href="#home">HUNAN CHILI</a>
+        <ul>
+            <li><a href="#chili">The Chili</a></li>
+            <li><a href="#process">Transformation</a></li>
+            <li><a href="#dishes">Xiang Cuisine</a></li>
+            <li><a href="#hunan">Hunan</a></li>
+        </ul>
+    </nav>
+
+    <section>
+        <p>HUNAN · CHINA</p>
+        <h1>Discover Hunan<br>Through One Chili.</h1>
+        <p>One chili. A thousand flavors.</p>
+        <figure>
+            <img src="images/chili-hero.webp" alt="Fresh red Hunan chili peppers">
+            <figcaption>THE TASTE OF HUNAN</figcaption>
+        </figure>
+
+        <a href="#chili">SCROLL TO DISCOVER</a>
+
+        <div class="sticker" aria-hidden="true">100%<br>FIRE</div>
+    </section>
+</header>
+
+
+<div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+        <span>SPICY ✳ FRESH ✳ HOT ✳ AROMATIC ✳ COLOR ✳ HEAT ✳&nbsp;</span>
+        <span>SPICY ✳ FRESH ✳ HOT ✳ AROMATIC ✳ COLOR ✳ HEAT ✳&nbsp;</span>
+    </div>
+</div>
+
+
+<main>
+    <section id="chili">
+        <header>
+            <p>01 / HUNAN CHILI</p>
+            <h2>Spicy,<br>but never just spicy.</h2>
+        </header>
+
+        <article>
+            <p>In Hunan, chili is more than an ingredient.</p>
+            <p>It is color, aroma, texture, heat and character — a small ingredient with a big personality.</p>
+        </article>
+
+        <figure class="chili-banner">
+            <img src="images/chili-intro.webp" alt="A chili pepper plant with ripe red peppers">
+            <figcaption>THE CHILI PLANT</figcaption>
+        </figure>
+
+        <section>
+            <header>
+                <h3>Four Expressions<br>of One Chili</h3>
+                <p>Look closer, and one chili begins to tell many different stories.</p>
+            </header>
+
+            <article>
+                <h4>01 / COLOR</h4>
+                <h3>Red is the first language.</h3>
+                <p>Bright red, vivid and impossible to ignore. The color of chili is often the first impression of Hunan cuisine.</p>
+                <figure>
+                    <img src="images/chili-color.webp" alt="Close-up of bright red chili peppers">
+                    <figcaption>COLOR / RED</figcaption>
+                </figure>
+            </article>
+
+            <article>
+                <h4>02 / FORM</h4>
+                <h3>Every shape has a different character.</h3>
+                <p>Long, curved, thin or full. The shape of a chili changes how it looks, feels and becomes part of a dish.</p>
+                <figure>
+                    <img src="images/chili-form.webp" alt="Different shapes of Hunan chili peppers">
+                    <figcaption>FORM / SHAPE</figcaption>
+                </figure>
+            </article>
+
+            <article>
+                <h4>03 / AROMA</h4>
+                <h3>Heat begins before the first bite.</h3>
+                <p>The fresh scent of chili already changes the atmosphere before it reaches the plate.</p>
+                <figure>
+                    <img src="images/chili-aroma.webp" alt="Close-up texture of a fresh chili pepper">
+                    <figcaption>AROMA / TEXTURE</figcaption>
+                </figure>
+            </article>
+
+            <article>
+                <h4>04 / HEAT</h4>
+                <h3>Not just hot. Full of character.</h3>
+                <p>Hunan chili brings a direct, lively heat that works together with aroma, freshness and flavor.</p>
+                <figure>
+                    <img src="images/chili-heat.webp" alt="Fresh Hunan chili pepper">
+                    <figcaption>HEAT / CHARACTER</figcaption>
+                </figure>
+            </article>
+        </section>
+    </section>
+
+
+    <section id="process">
+        <header>
+            <p>02 / TRANSFORMATION</p>
+            <h2>One chili,<br>many forms.</h2>
+            <p>A chili does not stay the same. It changes with every cut, crush and cook.</p>
+        </header>
+
+        <figure class="process-banner">
+            <img src="images/chili-chopped.webp" alt="Chopped Hunan chili peppers">
+            <figcaption>CHOPPED CHILI</figcaption>
+        </figure>
+
+        <ol>
+            <li>
+                <article>
+                    <h3>Fresh Chili</h3>
+                    <p>Bright, crisp and direct. Fresh chili keeps the original character of the pepper alive.</p>
+                    <figure>
+                        <img src="images/chili-fresh.webp" alt="Fresh Hunan chili peppers">
+                        <figcaption>FRESH</figcaption>
+                    </figure>
+                </article>
+            </li>
+
+            <li>
+                <article>
+                    <h3>Chopped Chili</h3>
+                    <p>Cut into small pieces, chili becomes more integrated with the ingredients around it.</p>
+                    <figure>
+                        <img src="images/chopped-chili.webp" alt="Chopped Hunan chili">
+                        <figcaption>CHOPPED</figcaption>
+                    </figure>
+                </article>
+            </li>
+
+            <li>
+                <article>
+                    <h3>Chili Powder</h3>
+                    <p>Dried and ground, chili becomes a concentrated source of color, aroma and heat.</p>
+                    <figure>
+                        <img src="images/chili-powder.webp" alt="Hunan chili powder">
+                        <figcaption>POWDER</figcaption>
+                    </figure>
+                </article>
+            </li>
+
+            <li>
+                <article>
+                    <h3>Chili Oil</h3>
+                    <p>Heat moves into oil, creating a rich red layer of aroma and flavor.</p>
+                    <figure>
+                        <img src="images/chili-oil.webp" alt="Hunan chili oil">
+                        <figcaption>OIL</figcaption>
+                    </figure>
+                </article>
+            </li>
+        </ol>
+    </section>
+
+
+    <section id="dishes">
+        <header>
+            <p>03 / XIANG CUISINE</p>
+            <h2 id="dishes-title">When chili meets<br>Hunan cuisine.</h2>
+            <p>From home kitchens to famous dishes, chili becomes part of the rhythm of Xiang cuisine.</p>
+        </header>
+
+        <div class="dishes-carousel" role="group" aria-roledescription="carousel" aria-labelledby="dishes-title">
+            <div class="carousel-controls" hidden>
+                <span class="carousel-count" aria-hidden="true"></span>
+                <div class="carousel-picker" role="group" aria-label="Choose a dish"></div>
+                <div class="carousel-actions">
+                    <button class="carousel-toggle" type="button" aria-controls="dishes-track">Pause</button>
+                    <button class="carousel-prev" type="button" aria-label="Previous dish" aria-controls="dishes-track">Prev</button>
+                    <button class="carousel-next" type="button" aria-label="Next dish" aria-controls="dishes-track">Next</button>
+                </div>
+            </div>
+            <div class="dishes-track" id="dishes-track" tabindex="0" aria-label="Hunan dishes">
+                <article class="dish-card">
+                    <img src="images/chopped-chili-fish.webp" alt="Steamed fish head topped with chopped chilies" loading="lazy">
+                    <div class="dish-copy">
+                        <p class="dish-category">Classic</p>
+                        <h3>Chopped Chili Fish Head</h3>
+                        <p>A Hunan classic where steamed fish meets the vivid heat of chopped chili.</p>
+                        <button class="dish-open" type="button" aria-haspopup="dialog" aria-label="Explore Chopped Chili Fish Head" hidden>Explore dish</button>
+                    </div>
+                    <template>
+                        <p class="dish-chinese" lang="zh-Hans">剁椒鱼头</p>
+                        <p>A split fish head arrives at the table under a bright blanket of chopped red peppers. The tender cheek meat is one of the best bites.</p>
+                        <h3>How it gets its flavor</h3>
+                        <p>The fish is steamed under salted chopped chili, often with ginger and scallions. Its juices mingle with the peppers to make a salty, tangy broth. Spoon it over rice or toss it with noodles.</p>
+                    </template>
+                </article>
+                <article class="dish-card">
+                    <img src="images/chili-pork.webp" alt="Slices of pork stir-fried with chili peppers" loading="lazy">
+                    <div class="dish-copy">
+                        <p class="dish-category">Home cooking</p>
+                        <h3>Stir-Fried Pork with Chili</h3>
+                        <p>Simple ingredients, intense flavor and the unmistakable rhythm of Hunan home cooking.</p>
+                        <button class="dish-open" type="button" aria-haspopup="dialog" aria-label="Explore Stir-Fried Pork with Chili" hidden>Explore dish</button>
+                    </div>
+                    <template>
+                        <p class="dish-chinese" lang="zh-Hans">辣椒炒肉</p>
+                        <p>Thin slices of pork and fresh green chilies make this familiar Hunan home dish. The peppers stay crisp in places and take on the flavor of the meat.</p>
+                        <h3>How it gets its flavor</h3>
+                        <p>The hot wok blisters the peppers and browns the pork. Garlic and a little soy sauce season the pan, so the fresh chili and savory pork stay front and center.</p>
+                    </template>
+                </article>
+                <article class="dish-card">
+                    <img src="images/beef.webp" alt="Stir-fried beef with fresh chili peppers" loading="lazy">
+                    <div class="dish-copy">
+                        <p class="dish-category">From the wok</p>
+                        <h3>Stir-Fried Beef</h3>
+                        <p>Tender beef, fresh chili and a hot wok come together in a dish built around aroma and speed.</p>
+                        <button class="dish-open" type="button" aria-haspopup="dialog" aria-label="Explore Stir-Fried Beef" hidden>Explore dish</button>
+                    </div>
+                    <template>
+                        <p class="dish-chinese" lang="zh-Hans">小炒黄牛肉</p>
+                        <p>This quick Hunan stir-fry is all about thin, tender slices of beef. Fresh red and green chilies bring a bright heat, often finished with a handful of cilantro.</p>
+                        <h3>How it gets its flavor</h3>
+                        <p>The beef cooks quickly over high heat. Some cooks add pickled peppers beside the fresh ones for a sour note that cuts through the richness of the meat.</p>
+                    </template>
+                </article>
+                <article class="dish-card">
+                    <img src="images/crayfish.webp" alt="A platter of spicy red crayfish" loading="lazy">
+                    <div class="dish-copy">
+                        <p class="dish-category">Street food</p>
+                        <h3>Spicy Crayfish</h3>
+                        <p>Bold and aromatic, this is a spicy dish made for sharing.</p>
+                        <button class="dish-open" type="button" aria-haspopup="dialog" aria-label="Explore Spicy Crayfish" hidden>Explore dish</button>
+                    </div>
+                    <template>
+                        <p class="dish-chinese" lang="zh-Hans">香辣小龙虾</p>
+                        <p>A plate of spicy crayfish is a familiar sight on a summer night in Changsha. The shells are peeled by hand to get at the sweet tail meat.</p>
+                        <h3>How it gets its flavor</h3>
+                        <p>Whole crayfish cook in a chili-rich sauce with garlic and ginger. In Changsha-style versions, a handful of perilla can give the sauce a distinctly herbal aroma.</p>
+                    </template>
+                </article>
+                <article class="dish-card">
+                    <img src="images/mashed-peppers-century-eggs.webp" alt="Blistered green peppers and century eggs in a stone mortar" loading="lazy">
+                    <div class="dish-copy">
+                        <p class="dish-category">Home cooking</p>
+                        <h3>Pounded Peppers with Century Eggs</h3>
+                        <p>Blistered green peppers are pounded with garlic and century eggs, bringing smoky heat to a cool, silky bite.</p>
+                        <button class="dish-open" type="button" aria-haspopup="dialog" aria-label="Explore Pounded Peppers with Century Eggs" hidden>Explore dish</button>
+                    </div>
+                    <template>
+                        <p class="dish-chinese" lang="zh-Hans">擂辣椒皮蛋</p>
+                        <p>This cold dish gets its character from the contrast between the silky century eggs and the rough pieces of smoky green chili.</p>
+                        <h3>How it gets its flavor</h3>
+                        <p>Green peppers are blistered, then pounded with century eggs and garlic. The pestle breaks the peppers open and mixes their juices into the eggs. The dish is often served right in the mortar.</p>
+                    </template>
+                </article>
+                <article class="dish-card">
+                    <img src="images/smoked-pork-bamboo-shoots.webp" alt="Smoked pork belly, bamboo shoots and red chili on a plate" loading="lazy">
+                    <div class="dish-copy">
+                        <p class="dish-category">From the wok</p>
+                        <h3>Smoked Pork with Bamboo Shoots</h3>
+                        <p>Smoked bamboo shoots and slices of cured pork take on a bright kick when tossed in a hot wok with red chili.</p>
+                        <button class="dish-open" type="button" aria-haspopup="dialog" aria-label="Explore Smoked Pork with Bamboo Shoots" hidden>Explore dish</button>
+                    </div>
+                    <template>
+                        <p class="dish-chinese" lang="zh-Hans">烟笋炒腊肉</p>
+                        <p>Salt-cured pork and chewy smoked bamboo shoots bring two kinds of smoke to this stir-fry. Fresh chilies add a brighter bite.</p>
+                        <h3>How it gets its flavor</h3>
+                        <p>Cooked smoked shoots are sliced and tossed with the pork and chilies. As the pork warms, its fat coats the bamboo shoots, giving them a savory finish.</p>
+                    </template>
+                </article>
+                <article class="dish-card">
+                    <img src="images/spicy-river-snails.webp" alt="A bowl of freshwater snails tossed in red chili oil" loading="lazy">
+                    <div class="dish-copy">
+                        <p class="dish-category">Street food</p>
+                        <h3>Changsha Spicy River Snails</h3>
+                        <p>Freshwater snails simmer with chili and aromatics. In Changsha, part of the fun is slurping them straight from the shell.</p>
+                        <button class="dish-open" type="button" aria-haspopup="dialog" aria-label="Explore Changsha Spicy River Snails" hidden>Explore dish</button>
+                    </div>
+                    <template>
+                        <p class="dish-chinese" lang="zh-Hans">口味嗦螺</p>
+                        <p>The word <em>suō</em> means to suck or slurp. For this Changsha snack, diners draw the snail meat and a little spicy broth out of the shell in the same bite.</p>
+                        <h3>How it gets its flavor</h3>
+                        <p>The tips of the shells are trimmed before the snails are cooked. Chilies, ginger and aromatics season the broth, which gets into the openings of the shells.</p>
+                    </template>
+                </article>
+            </div>
+            <p class="carousel-announcement" aria-live="polite" aria-atomic="true"></p>
+        </div>
+    </section>
+
+
+    <section id="hunan">
+        <header>
+            <p>04 / HUNAN</p>
+            <h2>One chili.<br>One taste of Hunan.</h2>
+        </header>
+
+        <article>
+            <p>Hunan is a place of mountains, rivers, rice fields and strong flavors.</p>
+            <p>Its cuisine reflects the character of the region: vivid, generous, direct and full of life.</p>
+            <p>To understand Hunan cuisine, start with one small chili.</p>
+        </article>
+
+        <figure class="hunan-origin">
+            <img src="images/taoling-chili-fields.webp" alt="Four baskets of red chilies in front of open fields and hills in Taoling, Hunan" width="1080" height="720" loading="lazy">
+            <figcaption>
+                <div>
+                    <strong>Taoling chili harvest</strong>
+                    <span>Taoling Town, Xintian County, Yongzhou, Hunan</span>
+                </div>
+                <a href="https://m.voc.com.cn/portal/media/news?media_id=11619">Photo by Liu Guixiong, Hunan Daily</a>
+            </figcaption>
+        </figure>
+
+        <div class="sticker sticker--green" aria-hidden="true">湖南<br>HOT</div>
+    </section>
+
+
+    <section id="ending">
+        <header>
+            <p>THE STORY CONTINUES</p>
+            <h2>ONE CHILI.<br>A THOUSAND HUNAN FLAVORS.</h2>
+        </header>
+
+        <a href="#home">BACK TO TOP</a>
+    </section>
+
+</main>
+
+
+<footer>
+    <p>HUNAN CHILI</p>
+    <p>One chili. A thousand flavors.</p>
+    <p>&copy; 2026 Hunan Chili. All rights reserved.</p>
+</footer>
+
+<div class="spice-bean" aria-hidden="true" hidden>
+    <div class="spice-bean__face">
+        <span class="spice-bean__eyes"></span>
+        <span class="spice-bean__cheeks"></span>
+        <span class="spice-bean__mouth"></span>
+    </div>
+    <span class="spice-bean__fire"></span>
+</div>
+
+<dialog class="dish-dialog" aria-labelledby="dish-detail-title">
+    <form class="dish-dialog-bar" method="dialog">
+        <button class="dish-close" type="submit" autofocus>Back to dishes</button>
+    </form>
+    <div class="dish-detail">
+        <div class="dish-detail-photo"></div>
+        <div class="dish-detail-copy">
+            <h2 id="dish-detail-title"></h2>
+            <div class="dish-detail-text"></div>
+        </div>
+    </div>
+</dialog>
+
+</body>
+</html>
