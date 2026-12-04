@@ -8,12 +8,11 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-    <script src="interactions.js" defer></script>
 </head>
 
 <body>
-<div class="opening" role="status" hidden>
-    <div class="opening-bean spice-bean--hot" aria-hidden="true">
+<div class="opening" role="status" aria-live="polite">
+    <div class="opening-bean" aria-hidden="true">
         <div class="spice-bean__face">
             <span class="spice-bean__eyes"></span>
             <span class="spice-bean__cheeks"></span>
@@ -25,30 +24,6 @@
     <span class="opening-track" aria-hidden="true"></span>
     <span class="opening-label">Loading</span>
 </div>
-<script>
-    (() => {
-        const opening = document.querySelector(".opening");
-        const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-        const reveal = () => {
-            if (opening.hidden || opening.classList.contains("opening--leaving")) return;
-            if (reducedMotion) {
-                opening.hidden = true;
-                return;
-            }
-            opening.classList.add("opening--leaving");
-            window.setTimeout(() => { opening.hidden = true; }, 300);
-        };
-        opening.hidden = false;
-        const minimum = new Promise((resolve) => window.setTimeout(resolve, reducedMotion ? 0 : 620));
-        const deadline = window.setTimeout(reveal, 1900);
-        document.addEventListener("DOMContentLoaded", async () => {
-            const hero = document.querySelector("#home figure img");
-            await Promise.all([minimum, hero.decode().catch(() => {})]);
-            window.clearTimeout(deadline);
-            reveal();
-        }, { once: true });
-    })();
-</script>
 
 <header id="home">
     <nav>
@@ -87,6 +62,11 @@
 
 <main>
     <section id="chili">
+        <div class="chapter-rail" aria-hidden="true">
+            <span class="chapter-rail__num">01</span>
+            <span class="chapter-rail__track"><i></i></span>
+            <span class="chapter-rail__label">Hunan Chili</span>
+        </div>
         <header>
             <p>01 / HUNAN CHILI</p>
             <h2>Spicy,<br>but never just spicy.</h2>
@@ -152,195 +132,394 @@
 
 
     <section id="process">
+        <div class="chapter-rail" aria-hidden="true">
+            <span class="chapter-rail__num">02</span>
+            <span class="chapter-rail__track"><i></i></span>
+            <span class="chapter-rail__label">Transformation</span>
+        </div>
         <header>
             <p>02 / TRANSFORMATION</p>
             <h2>One chili,<br>many forms.</h2>
             <p>A chili does not stay the same. It changes with every cut, crush and cook.</p>
         </header>
 
-        <figure class="process-banner">
-            <img src="images/chili-chopped.webp" alt="Chopped Hunan chili peppers">
-            <figcaption>CHOPPED CHILI</figcaption>
-        </figure>
-
-        <ol>
-            <li>
-                <article>
-                    <h3>Fresh Chili</h3>
-                    <p>Bright, crisp and direct. Fresh chili keeps the original character of the pepper alive.</p>
-                    <figure>
+        <div class="process-flow">
+            <div class="process-stage">
+                <div class="process-stage__frame">
+                    <figure class="process-frame process-frame--1">
                         <img src="images/chili-fresh.webp" alt="Fresh Hunan chili peppers">
-                        <figcaption>FRESH</figcaption>
+                        <figcaption>Fresh</figcaption>
                     </figure>
-                </article>
-            </li>
-
-            <li>
-                <article>
-                    <h3>Chopped Chili</h3>
-                    <p>Cut into small pieces, chili becomes more integrated with the ingredients around it.</p>
-                    <figure>
+                    <figure class="process-frame process-frame--2">
                         <img src="images/chopped-chili.webp" alt="Chopped Hunan chili">
-                        <figcaption>CHOPPED</figcaption>
+                        <figcaption>Chopped</figcaption>
                     </figure>
-                </article>
-            </li>
-
-            <li>
-                <article>
-                    <h3>Chili Powder</h3>
-                    <p>Dried and ground, chili becomes a concentrated source of color, aroma and heat.</p>
-                    <figure>
+                    <figure class="process-frame process-frame--3">
                         <img src="images/chili-powder.webp" alt="Hunan chili powder">
-                        <figcaption>POWDER</figcaption>
+                        <figcaption>Powder</figcaption>
                     </figure>
-                </article>
-            </li>
-
-            <li>
-                <article>
-                    <h3>Chili Oil</h3>
-                    <p>Heat moves into oil, creating a rich red layer of aroma and flavor.</p>
-                    <figure>
+                    <figure class="process-frame process-frame--4">
                         <img src="images/chili-oil.webp" alt="Hunan chili oil">
-                        <figcaption>OIL</figcaption>
+                        <figcaption>Oil</figcaption>
                     </figure>
-                </article>
-            </li>
-        </ol>
+                </div>
+            </div>
+
+            <ol class="process-steps">
+                <li class="process-step">
+                    <article>
+                        <h3>Fresh Chili</h3>
+                        <p>Bright, crisp and direct. Fresh chili keeps the original character of the pepper alive.</p>
+                    </article>
+                </li>
+                <li class="process-step">
+                    <article>
+                        <h3>Chopped Chili</h3>
+                        <p>Cut into small pieces, chili becomes more integrated with the ingredients around it.</p>
+                    </article>
+                </li>
+                <li class="process-step">
+                    <article>
+                        <h3>Chili Powder</h3>
+                        <p>Dried and ground, chili becomes a concentrated source of color, aroma and heat.</p>
+                    </article>
+                </li>
+                <li class="process-step">
+                    <article>
+                        <h3>Chili Oil</h3>
+                        <p>Heat moves into oil, creating a rich red layer of aroma and flavor.</p>
+                    </article>
+                </li>
+            </ol>
+        </div>
     </section>
 
 
     <section id="dishes">
+        <div class="chapter-rail" aria-hidden="true">
+            <span class="chapter-rail__num">03</span>
+            <span class="chapter-rail__track"><i></i></span>
+            <span class="chapter-rail__label">Xiang Cuisine</span>
+        </div>
         <header>
             <p>03 / XIANG CUISINE</p>
             <h2 id="dishes-title">When chili meets<br>Hunan cuisine.</h2>
             <p>From home kitchens to famous dishes, chili becomes part of the rhythm of Xiang cuisine.</p>
         </header>
 
-        <div class="dishes-carousel" role="group" aria-roledescription="carousel" aria-labelledby="dishes-title">
-            <div class="carousel-controls" hidden>
-                <span class="carousel-count" aria-hidden="true"></span>
-                <div class="carousel-picker" role="group" aria-label="Choose a dish"></div>
-                <div class="carousel-actions">
-                    <button class="carousel-toggle" type="button" aria-controls="dishes-track">Pause</button>
-                    <button class="carousel-prev" type="button" aria-label="Previous dish" aria-controls="dishes-track">Prev</button>
-                    <button class="carousel-next" type="button" aria-label="Next dish" aria-controls="dishes-track">Next</button>
+        <div class="dishes-carousel" role="group" aria-roledescription="carousel" aria-label="Hunan dishes">
+            <input class="carousel-state" type="radio" name="dish-slide" id="slide-1" aria-label="Show dish 1 of 7" checked>
+            <input class="carousel-state" type="radio" name="dish-slide" id="slide-2" aria-label="Show dish 2 of 7">
+            <input class="carousel-state" type="radio" name="dish-slide" id="slide-3" aria-label="Show dish 3 of 7">
+            <input class="carousel-state" type="radio" name="dish-slide" id="slide-4" aria-label="Show dish 4 of 7">
+            <input class="carousel-state" type="radio" name="dish-slide" id="slide-5" aria-label="Show dish 5 of 7">
+            <input class="carousel-state" type="radio" name="dish-slide" id="slide-6" aria-label="Show dish 6 of 7">
+            <input class="carousel-state" type="radio" name="dish-slide" id="slide-7" aria-label="Show dish 7 of 7">
+
+            <input class="detail-state" type="checkbox" id="detail-1">
+            <input class="detail-state" type="checkbox" id="detail-2">
+            <input class="detail-state" type="checkbox" id="detail-3">
+            <input class="detail-state" type="checkbox" id="detail-4">
+            <input class="detail-state" type="checkbox" id="detail-5">
+            <input class="detail-state" type="checkbox" id="detail-6">
+            <input class="detail-state" type="checkbox" id="detail-7">
+
+            <div class="dishes-viewport">
+                <div class="dishes-track">
+                    <article class="dish-slide">
+                        <label class="dish-slide__open" for="detail-1">
+                            <img src="images/chopped-chili-fish.webp" alt="Steamed fish head topped with chopped chilies" loading="lazy">
+                            <span class="dish-slide__caption">
+                                <span class="dish-slide__index">01 / CLASSIC</span>
+                                <span class="dish-slide__name">Chopped Chili Fish Head</span>
+                                <span class="dish-slide__cta">Read the story</span>
+                            </span>
+                        </label>
+                    </article>
+
+                    <article class="dish-slide">
+                        <label class="dish-slide__open" for="detail-2">
+                            <img src="images/chili-pork.webp" alt="Slices of pork stir-fried with chili peppers" loading="lazy">
+                            <span class="dish-slide__caption">
+                                <span class="dish-slide__index">02 / HOME COOKING</span>
+                                <span class="dish-slide__name">Stir-Fried Pork with Chili</span>
+                                <span class="dish-slide__cta">Read the story</span>
+                            </span>
+                        </label>
+                    </article>
+
+                    <article class="dish-slide">
+                        <label class="dish-slide__open" for="detail-3">
+                            <img src="images/beef.webp" alt="Stir-fried beef with fresh chili peppers" loading="lazy">
+                            <span class="dish-slide__caption">
+                                <span class="dish-slide__index">03 / FROM THE WOK</span>
+                                <span class="dish-slide__name">Stir-Fried Beef</span>
+                                <span class="dish-slide__cta">Read the story</span>
+                            </span>
+                        </label>
+                    </article>
+
+                    <article class="dish-slide">
+                        <label class="dish-slide__open" for="detail-4">
+                            <img src="images/crayfish.webp" alt="A platter of spicy red crayfish" loading="lazy">
+                            <span class="dish-slide__caption">
+                                <span class="dish-slide__index">04 / STREET FOOD</span>
+                                <span class="dish-slide__name">Spicy Crayfish</span>
+                                <span class="dish-slide__cta">Read the story</span>
+                            </span>
+                        </label>
+                    </article>
+
+                    <article class="dish-slide">
+                        <label class="dish-slide__open" for="detail-5">
+                            <img src="images/mashed-peppers-century-eggs.webp" alt="Blistered green peppers and century eggs in a stone mortar" loading="lazy">
+                            <span class="dish-slide__caption">
+                                <span class="dish-slide__index">05 / HOME COOKING</span>
+                                <span class="dish-slide__name">Pounded Peppers with Century Eggs</span>
+                                <span class="dish-slide__cta">Read the story</span>
+                            </span>
+                        </label>
+                    </article>
+
+                    <article class="dish-slide">
+                        <label class="dish-slide__open" for="detail-6">
+                            <img src="images/smoked-pork-bamboo-shoots.webp" alt="Smoked pork belly, bamboo shoots and red chili on a plate" loading="lazy">
+                            <span class="dish-slide__caption">
+                                <span class="dish-slide__index">06 / FROM THE WOK</span>
+                                <span class="dish-slide__name">Smoked Pork with Bamboo Shoots</span>
+                                <span class="dish-slide__cta">Read the story</span>
+                            </span>
+                        </label>
+                    </article>
+
+                    <article class="dish-slide">
+                        <label class="dish-slide__open" for="detail-7">
+                            <img src="images/spicy-river-snails.webp" alt="A bowl of freshwater snails tossed in red chili oil" loading="lazy">
+                            <span class="dish-slide__caption">
+                                <span class="dish-slide__index">07 / STREET FOOD</span>
+                                <span class="dish-slide__name">Changsha Spicy River Snails</span>
+                                <span class="dish-slide__cta">Read the story</span>
+                            </span>
+                        </label>
+                    </article>
                 </div>
             </div>
-            <div class="dishes-track" id="dishes-track" tabindex="0" aria-label="Hunan dishes">
-                <article class="dish-card">
-                    <img src="images/chopped-chili-fish.webp" alt="Steamed fish head topped with chopped chilies" loading="lazy">
-                    <div class="dish-copy">
-                        <p class="dish-category">Classic</p>
-                        <h3>Chopped Chili Fish Head</h3>
-                        <p>A Hunan classic where steamed fish meets the vivid heat of chopped chili.</p>
-                        <button class="dish-open" type="button" aria-haspopup="dialog" aria-label="Explore Chopped Chili Fish Head" hidden>Explore dish</button>
-                    </div>
-                    <template>
-                        <p class="dish-chinese" lang="zh-Hans">剁椒鱼头</p>
-                        <p>A split fish head arrives at the table under a bright blanket of chopped red peppers. The tender cheek meat is one of the best bites.</p>
-                        <h3>How it gets its flavor</h3>
-                        <p>The fish is steamed under salted chopped chili, often with ginger and scallions. Its juices mingle with the peppers to make a salty, tangy broth. Spoon it over rice or toss it with noodles.</p>
-                    </template>
-                </article>
-                <article class="dish-card">
-                    <img src="images/chili-pork.webp" alt="Slices of pork stir-fried with chili peppers" loading="lazy">
-                    <div class="dish-copy">
-                        <p class="dish-category">Home cooking</p>
-                        <h3>Stir-Fried Pork with Chili</h3>
-                        <p>Simple ingredients, intense flavor and the unmistakable rhythm of Hunan home cooking.</p>
-                        <button class="dish-open" type="button" aria-haspopup="dialog" aria-label="Explore Stir-Fried Pork with Chili" hidden>Explore dish</button>
-                    </div>
-                    <template>
-                        <p class="dish-chinese" lang="zh-Hans">辣椒炒肉</p>
-                        <p>Thin slices of pork and fresh green chilies make this familiar Hunan home dish. The peppers stay crisp in places and take on the flavor of the meat.</p>
-                        <h3>How it gets its flavor</h3>
-                        <p>The hot wok blisters the peppers and browns the pork. Garlic and a little soy sauce season the pan, so the fresh chili and savory pork stay front and center.</p>
-                    </template>
-                </article>
-                <article class="dish-card">
-                    <img src="images/beef.webp" alt="Stir-fried beef with fresh chili peppers" loading="lazy">
-                    <div class="dish-copy">
-                        <p class="dish-category">From the wok</p>
-                        <h3>Stir-Fried Beef</h3>
-                        <p>Tender beef, fresh chili and a hot wok come together in a dish built around aroma and speed.</p>
-                        <button class="dish-open" type="button" aria-haspopup="dialog" aria-label="Explore Stir-Fried Beef" hidden>Explore dish</button>
-                    </div>
-                    <template>
-                        <p class="dish-chinese" lang="zh-Hans">小炒黄牛肉</p>
-                        <p>This quick Hunan stir-fry is all about thin, tender slices of beef. Fresh red and green chilies bring a bright heat, often finished with a handful of cilantro.</p>
-                        <h3>How it gets its flavor</h3>
-                        <p>The beef cooks quickly over high heat. Some cooks add pickled peppers beside the fresh ones for a sour note that cuts through the richness of the meat.</p>
-                    </template>
-                </article>
-                <article class="dish-card">
-                    <img src="images/crayfish.webp" alt="A platter of spicy red crayfish" loading="lazy">
-                    <div class="dish-copy">
-                        <p class="dish-category">Street food</p>
-                        <h3>Spicy Crayfish</h3>
-                        <p>Bold and aromatic, this is a spicy dish made for sharing.</p>
-                        <button class="dish-open" type="button" aria-haspopup="dialog" aria-label="Explore Spicy Crayfish" hidden>Explore dish</button>
-                    </div>
-                    <template>
-                        <p class="dish-chinese" lang="zh-Hans">香辣小龙虾</p>
-                        <p>A plate of spicy crayfish is a familiar sight on a summer night in Changsha. The shells are peeled by hand to get at the sweet tail meat.</p>
-                        <h3>How it gets its flavor</h3>
-                        <p>Whole crayfish cook in a chili-rich sauce with garlic and ginger. In Changsha-style versions, a handful of perilla can give the sauce a distinctly herbal aroma.</p>
-                    </template>
-                </article>
-                <article class="dish-card">
-                    <img src="images/mashed-peppers-century-eggs.webp" alt="Blistered green peppers and century eggs in a stone mortar" loading="lazy">
-                    <div class="dish-copy">
-                        <p class="dish-category">Home cooking</p>
-                        <h3>Pounded Peppers with Century Eggs</h3>
-                        <p>Blistered green peppers are pounded with garlic and century eggs, bringing smoky heat to a cool, silky bite.</p>
-                        <button class="dish-open" type="button" aria-haspopup="dialog" aria-label="Explore Pounded Peppers with Century Eggs" hidden>Explore dish</button>
-                    </div>
-                    <template>
-                        <p class="dish-chinese" lang="zh-Hans">擂辣椒皮蛋</p>
-                        <p>This cold dish gets its character from the contrast between the silky century eggs and the rough pieces of smoky green chili.</p>
-                        <h3>How it gets its flavor</h3>
-                        <p>Green peppers are blistered, then pounded with century eggs and garlic. The pestle breaks the peppers open and mixes their juices into the eggs. The dish is often served right in the mortar.</p>
-                    </template>
-                </article>
-                <article class="dish-card">
-                    <img src="images/smoked-pork-bamboo-shoots.webp" alt="Smoked pork belly, bamboo shoots and red chili on a plate" loading="lazy">
-                    <div class="dish-copy">
-                        <p class="dish-category">From the wok</p>
-                        <h3>Smoked Pork with Bamboo Shoots</h3>
-                        <p>Smoked bamboo shoots and slices of cured pork take on a bright kick when tossed in a hot wok with red chili.</p>
-                        <button class="dish-open" type="button" aria-haspopup="dialog" aria-label="Explore Smoked Pork with Bamboo Shoots" hidden>Explore dish</button>
-                    </div>
-                    <template>
-                        <p class="dish-chinese" lang="zh-Hans">烟笋炒腊肉</p>
-                        <p>Salt-cured pork and chewy smoked bamboo shoots bring two kinds of smoke to this stir-fry. Fresh chilies add a brighter bite.</p>
-                        <h3>How it gets its flavor</h3>
-                        <p>Cooked smoked shoots are sliced and tossed with the pork and chilies. As the pork warms, its fat coats the bamboo shoots, giving them a savory finish.</p>
-                    </template>
-                </article>
-                <article class="dish-card">
-                    <img src="images/spicy-river-snails.webp" alt="A bowl of freshwater snails tossed in red chili oil" loading="lazy">
-                    <div class="dish-copy">
-                        <p class="dish-category">Street food</p>
-                        <h3>Changsha Spicy River Snails</h3>
-                        <p>Freshwater snails simmer with chili and aromatics. In Changsha, part of the fun is slurping them straight from the shell.</p>
-                        <button class="dish-open" type="button" aria-haspopup="dialog" aria-label="Explore Changsha Spicy River Snails" hidden>Explore dish</button>
-                    </div>
-                    <template>
-                        <p class="dish-chinese" lang="zh-Hans">口味嗦螺</p>
-                        <p>The word <em>suō</em> means to suck or slurp. For this Changsha snack, diners draw the snail meat and a little spicy broth out of the shell in the same bite.</p>
-                        <h3>How it gets its flavor</h3>
-                        <p>The tips of the shells are trimmed before the snails are cooked. Chilies, ginger and aromatics season the broth, which gets into the openings of the shells.</p>
-                    </template>
-                </article>
+
+            <div class="carousel-controls">
+                <div class="carousel-arrows">
+                    <div class="arrow-pair pair-1"><label class="carousel-btn" for="slide-7">Prev</label><label class="carousel-btn carousel-btn--next" for="slide-2">Next</label></div>
+                    <div class="arrow-pair pair-2"><label class="carousel-btn" for="slide-1">Prev</label><label class="carousel-btn carousel-btn--next" for="slide-3">Next</label></div>
+                    <div class="arrow-pair pair-3"><label class="carousel-btn" for="slide-2">Prev</label><label class="carousel-btn carousel-btn--next" for="slide-4">Next</label></div>
+                    <div class="arrow-pair pair-4"><label class="carousel-btn" for="slide-3">Prev</label><label class="carousel-btn carousel-btn--next" for="slide-5">Next</label></div>
+                    <div class="arrow-pair pair-5"><label class="carousel-btn" for="slide-4">Prev</label><label class="carousel-btn carousel-btn--next" for="slide-6">Next</label></div>
+                    <div class="arrow-pair pair-6"><label class="carousel-btn" for="slide-5">Prev</label><label class="carousel-btn carousel-btn--next" for="slide-7">Next</label></div>
+                    <div class="arrow-pair pair-7"><label class="carousel-btn" for="slide-6">Prev</label><label class="carousel-btn carousel-btn--next" for="slide-1">Next</label></div>
+                </div>
+                <p class="carousel-counter" aria-hidden="true"></p>
+                <div class="carousel-dots">
+                    <label for="slide-1"><span class="visually-hidden">Show dish 1</span></label>
+                    <label for="slide-2"><span class="visually-hidden">Show dish 2</span></label>
+                    <label for="slide-3"><span class="visually-hidden">Show dish 3</span></label>
+                    <label for="slide-4"><span class="visually-hidden">Show dish 4</span></label>
+                    <label for="slide-5"><span class="visually-hidden">Show dish 5</span></label>
+                    <label for="slide-6"><span class="visually-hidden">Show dish 6</span></label>
+                    <label for="slide-7"><span class="visually-hidden">Show dish 7</span></label>
+                </div>
             </div>
-            <p class="carousel-announcement" aria-live="polite" aria-atomic="true"></p>
+
+            <div class="dishes-modals">
+                <div class="dish-modal dish-modal--1">
+                    <label class="dish-modal__backdrop" for="detail-1"><span class="visually-hidden">Close</span></label>
+                    <div class="dish-modal__panel">
+                        <label class="dish-modal__close" for="detail-1">Close</label>
+                        <img src="images/chopped-chili-fish.webp" alt="Steamed fish head topped with chopped chilies">
+                        <div class="dish-modal__copy">
+                            <p class="dish-category">Classic</p>
+                            <h3>Chopped Chili Fish Head</h3>
+                            <p>A Hunan classic where steamed fish meets the vivid heat of chopped chili.</p>
+                            <p>A split fish head arrives at the table under a bright blanket of chopped red peppers. The tender cheek meat is one of the best bites.</p>
+                            <h4>How it gets its flavor</h4>
+                            <p>The fish is steamed under salted chopped chili, often with ginger and scallions. Its juices mingle with the peppers to make a salty, tangy broth. Spoon it over rice or toss it with noodles.</p>
+                            <div class="flavor-profile">
+                                <p class="flavor-profile__title">Flavor profile</p>
+                                <ul class="flavor-bars">
+                                    <li class="flavor-bar" style="--level: 4"><span class="flavor-name">Heat</span><span class="flavor-track"><i></i></span></li>
+                                    <li class="flavor-bar" style="--level: 3"><span class="flavor-name">Sour</span><span class="flavor-track"><i></i></span></li>
+                                    <li class="flavor-bar" style="--level: 1"><span class="flavor-name">Smoke</span><span class="flavor-track"><i></i></span></li>
+                                    <li class="flavor-bar" style="--level: 2"><span class="flavor-name">Rich</span><span class="flavor-track"><i></i></span></li>
+                                </ul>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dish-modal dish-modal--2">
+                    <label class="dish-modal__backdrop" for="detail-2"><span class="visually-hidden">Close</span></label>
+                    <div class="dish-modal__panel">
+                        <label class="dish-modal__close" for="detail-2">Close</label>
+                        <img src="images/chili-pork.webp" alt="Slices of pork stir-fried with chili peppers">
+                        <div class="dish-modal__copy">
+                            <p class="dish-category">Home cooking</p>
+                            <h3>Stir-Fried Pork with Chili</h3>
+                            <p>Simple ingredients, intense flavor and the unmistakable rhythm of Hunan home cooking.</p>
+                            <p>Thin slices of pork and fresh green chilies make this familiar Hunan home dish. The peppers stay crisp in places and take on the flavor of the meat.</p>
+                            <h4>How it gets its flavor</h4>
+                            <p>The hot wok blisters the peppers and browns the pork. Garlic and a little soy sauce season the pan, so the fresh chili and savory pork stay front and center.</p>
+                            <div class="flavor-profile">
+                                <p class="flavor-profile__title">Flavor profile</p>
+                                <ul class="flavor-bars">
+                                    <li class="flavor-bar" style="--level: 4"><span class="flavor-name">Heat</span><span class="flavor-track"><i></i></span></li>
+                                    <li class="flavor-bar" style="--level: 1"><span class="flavor-name">Sour</span><span class="flavor-track"><i></i></span></li>
+                                    <li class="flavor-bar" style="--level: 1"><span class="flavor-name">Smoke</span><span class="flavor-track"><i></i></span></li>
+                                    <li class="flavor-bar" style="--level: 3"><span class="flavor-name">Rich</span><span class="flavor-track"><i></i></span></li>
+                                </ul>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dish-modal dish-modal--3">
+                    <label class="dish-modal__backdrop" for="detail-3"><span class="visually-hidden">Close</span></label>
+                    <div class="dish-modal__panel">
+                        <label class="dish-modal__close" for="detail-3">Close</label>
+                        <img src="images/beef.webp" alt="Stir-fried beef with fresh chili peppers">
+                        <div class="dish-modal__copy">
+                            <p class="dish-category">From the wok</p>
+                            <h3>Stir-Fried Beef</h3>
+                            <p>Tender beef, fresh chili and a hot wok come together in a dish built around aroma and speed.</p>
+                            <p>This quick Hunan stir-fry is all about thin, tender slices of beef. Fresh red and green chilies bring a bright heat, often finished with a handful of cilantro.</p>
+                            <h4>How it gets its flavor</h4>
+                            <p>The beef cooks quickly over high heat. Some cooks add pickled peppers beside the fresh ones for a sour note that cuts through the richness of the meat.</p>
+                            <div class="flavor-profile">
+                                <p class="flavor-profile__title">Flavor profile</p>
+                                <ul class="flavor-bars">
+                                    <li class="flavor-bar" style="--level: 4"><span class="flavor-name">Heat</span><span class="flavor-track"><i></i></span></li>
+                                    <li class="flavor-bar" style="--level: 2"><span class="flavor-name">Sour</span><span class="flavor-track"><i></i></span></li>
+                                    <li class="flavor-bar" style="--level: 1"><span class="flavor-name">Smoke</span><span class="flavor-track"><i></i></span></li>
+                                    <li class="flavor-bar" style="--level: 2"><span class="flavor-name">Rich</span><span class="flavor-track"><i></i></span></li>
+                                </ul>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dish-modal dish-modal--4">
+                    <label class="dish-modal__backdrop" for="detail-4"><span class="visually-hidden">Close</span></label>
+                    <div class="dish-modal__panel">
+                        <label class="dish-modal__close" for="detail-4">Close</label>
+                        <img src="images/crayfish.webp" alt="A platter of spicy red crayfish">
+                        <div class="dish-modal__copy">
+                            <p class="dish-category">Street food</p>
+                            <h3>Spicy Crayfish</h3>
+                            <p>Bold and aromatic, this is a spicy dish made for sharing.</p>
+                            <p>A plate of spicy crayfish is a familiar sight on a summer night in Changsha. The shells are peeled by hand to get at the sweet tail meat.</p>
+                            <h4>How it gets its flavor</h4>
+                            <p>Whole crayfish cook in a chili-rich sauce with garlic and ginger. In Changsha-style versions, a handful of perilla can give the sauce a distinctly herbal aroma.</p>
+                            <div class="flavor-profile">
+                                <p class="flavor-profile__title">Flavor profile</p>
+                                <ul class="flavor-bars">
+                                    <li class="flavor-bar" style="--level: 5"><span class="flavor-name">Heat</span><span class="flavor-track"><i></i></span></li>
+                                    <li class="flavor-bar" style="--level: 1"><span class="flavor-name">Sour</span><span class="flavor-track"><i></i></span></li>
+                                    <li class="flavor-bar" style="--level: 1"><span class="flavor-name">Smoke</span><span class="flavor-track"><i></i></span></li>
+                                    <li class="flavor-bar" style="--level: 3"><span class="flavor-name">Rich</span><span class="flavor-track"><i></i></span></li>
+                                </ul>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dish-modal dish-modal--5">
+                    <label class="dish-modal__backdrop" for="detail-5"><span class="visually-hidden">Close</span></label>
+                    <div class="dish-modal__panel">
+                        <label class="dish-modal__close" for="detail-5">Close</label>
+                        <img src="images/mashed-peppers-century-eggs.webp" alt="Blistered green peppers and century eggs in a stone mortar">
+                        <div class="dish-modal__copy">
+                            <p class="dish-category">Home cooking</p>
+                            <h3>Pounded Peppers with Century Eggs</h3>
+                            <p>Blistered green peppers are pounded with garlic and century eggs, bringing smoky heat to a cool, silky bite.</p>
+                            <p>This cold dish gets its character from the contrast between the silky century eggs and the rough pieces of smoky green chili.</p>
+                            <h4>How it gets its flavor</h4>
+                            <p>Green peppers are blistered, then pounded with century eggs and garlic. The pestle breaks the peppers open and mixes their juices into the eggs. The dish is often served right in the mortar.</p>
+                            <div class="flavor-profile">
+                                <p class="flavor-profile__title">Flavor profile</p>
+                                <ul class="flavor-bars">
+                                    <li class="flavor-bar" style="--level: 3"><span class="flavor-name">Heat</span><span class="flavor-track"><i></i></span></li>
+                                    <li class="flavor-bar" style="--level: 2"><span class="flavor-name">Sour</span><span class="flavor-track"><i></i></span></li>
+                                    <li class="flavor-bar" style="--level: 4"><span class="flavor-name">Smoke</span><span class="flavor-track"><i></i></span></li>
+                                    <li class="flavor-bar" style="--level: 2"><span class="flavor-name">Rich</span><span class="flavor-track"><i></i></span></li>
+                                </ul>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dish-modal dish-modal--6">
+                    <label class="dish-modal__backdrop" for="detail-6"><span class="visually-hidden">Close</span></label>
+                    <div class="dish-modal__panel">
+                        <label class="dish-modal__close" for="detail-6">Close</label>
+                        <img src="images/smoked-pork-bamboo-shoots.webp" alt="Smoked pork belly, bamboo shoots and red chili on a plate">
+                        <div class="dish-modal__copy">
+                            <p class="dish-category">From the wok</p>
+                            <h3>Smoked Pork with Bamboo Shoots</h3>
+                            <p>Smoked bamboo shoots and slices of cured pork take on a bright kick when tossed in a hot wok with red chili.</p>
+                            <p>Salt-cured pork and chewy smoked bamboo shoots bring two kinds of smoke to this stir-fry. Fresh chilies add a brighter bite.</p>
+                            <h4>How it gets its flavor</h4>
+                            <p>Cooked smoked shoots are sliced and tossed with the pork and chilies. As the pork warms, its fat coats the bamboo shoots, giving them a savory finish.</p>
+                            <div class="flavor-profile">
+                                <p class="flavor-profile__title">Flavor profile</p>
+                                <ul class="flavor-bars">
+                                    <li class="flavor-bar" style="--level: 3"><span class="flavor-name">Heat</span><span class="flavor-track"><i></i></span></li>
+                                    <li class="flavor-bar" style="--level: 2"><span class="flavor-name">Sour</span><span class="flavor-track"><i></i></span></li>
+                                    <li class="flavor-bar" style="--level: 5"><span class="flavor-name">Smoke</span><span class="flavor-track"><i></i></span></li>
+                                    <li class="flavor-bar" style="--level: 4"><span class="flavor-name">Rich</span><span class="flavor-track"><i></i></span></li>
+                                </ul>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dish-modal dish-modal--7">
+                    <label class="dish-modal__backdrop" for="detail-7"><span class="visually-hidden">Close</span></label>
+                    <div class="dish-modal__panel">
+                        <label class="dish-modal__close" for="detail-7">Close</label>
+                        <img src="images/spicy-river-snails.webp" alt="A bowl of freshwater snails tossed in red chili oil">
+                        <div class="dish-modal__copy">
+                            <p class="dish-category">Street food</p>
+                            <h3>Changsha Spicy River Snails</h3>
+                            <p>Freshwater snails simmer with chili and aromatics. In Changsha, part of the fun is slurping them straight from the shell.</p>
+                            <p>The word <em>suō</em> means to suck or slurp. For this Changsha snack, diners draw the snail meat and a little spicy broth out of the shell in the same bite.</p>
+                            <h4>How it gets its flavor</h4>
+                            <p>The tips of the shells are trimmed before the snails are cooked. Chilies, ginger and aromatics season the broth, which gets into the openings of the shells.</p>
+                            <div class="flavor-profile">
+                                <p class="flavor-profile__title">Flavor profile</p>
+                                <ul class="flavor-bars">
+                                    <li class="flavor-bar" style="--level: 5"><span class="flavor-name">Heat</span><span class="flavor-track"><i></i></span></li>
+                                    <li class="flavor-bar" style="--level: 1"><span class="flavor-name">Sour</span><span class="flavor-track"><i></i></span></li>
+                                    <li class="flavor-bar" style="--level: 1"><span class="flavor-name">Smoke</span><span class="flavor-track"><i></i></span></li>
+                                    <li class="flavor-bar" style="--level: 2"><span class="flavor-name">Rich</span><span class="flavor-track"><i></i></span></li>
+                                </ul>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
 
 
     <section id="hunan">
+        <div class="chapter-rail" aria-hidden="true">
+            <span class="chapter-rail__num">04</span>
+            <span class="chapter-rail__track"><i></i></span>
+            <span class="chapter-rail__label">Hunan</span>
+        </div>
         <header>
             <p>04 / HUNAN</p>
             <h2>One chili.<br>One taste of Hunan.</h2>
@@ -363,7 +542,7 @@
             </figcaption>
         </figure>
 
-        <div class="sticker sticker--green" aria-hidden="true">湖南<br>HOT</div>
+        <div class="sticker sticker--green" aria-hidden="true">HUNAN<br>HOT</div>
     </section>
 
 
@@ -385,7 +564,7 @@
     <p>&copy; 2026 Hunan Chili. All rights reserved.</p>
 </footer>
 
-<div class="spice-bean" aria-hidden="true" hidden>
+<div class="spice-bean" aria-hidden="true">
     <div class="spice-bean__face">
         <span class="spice-bean__eyes"></span>
         <span class="spice-bean__cheeks"></span>
@@ -393,19 +572,6 @@
     </div>
     <span class="spice-bean__fire"></span>
 </div>
-
-<dialog class="dish-dialog" aria-labelledby="dish-detail-title">
-    <form class="dish-dialog-bar" method="dialog">
-        <button class="dish-close" type="submit" autofocus>Back to dishes</button>
-    </form>
-    <div class="dish-detail">
-        <div class="dish-detail-photo"></div>
-        <div class="dish-detail-copy">
-            <h2 id="dish-detail-title"></h2>
-            <div class="dish-detail-text"></div>
-        </div>
-    </div>
-</dialog>
 
 </body>
 </html>
